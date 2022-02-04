@@ -1,0 +1,3 @@
+Welcome to the ESP32_TTGO_FTMS wiki!
+
+lets start some wiki pages to document certain treadmill models
