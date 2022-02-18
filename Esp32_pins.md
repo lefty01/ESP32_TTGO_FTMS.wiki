@@ -34,5 +34,5 @@
 | 36 | OK |  x | * | * | * (EM_INT) | **input only** SVP |
 | 37 | OK |  x | (Button2) | * |   | **input only** |
 | 38 | OK |  x | (Button1) | * |   | **input only** |
-| 39 | OK |  x | (Button3) | * (TP_INT) | * | **input only** SVN |
+| 39 | OK |  x | (Button3) | * | * (TP_INT) | **input only** SVN |
 
