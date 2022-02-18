@@ -1,4 +1,4 @@
-Table over GPIO pins on different boards used in the project
+Table over GPIO pins on different boards used in the project, **Note:** some pins are both routed out and used on the boards.
 
 | Symbol | Explanation |
 | --- | --- |
