@@ -32,7 +32,7 @@ Table over GPIO pins on different boards used in the project, **Note:** some pin
 | 21 | OK | OK | ** SDA | * SDA | * (WT-352215-A2) |  |
 | 22 | OK | OK | ** SCL | * SCL | * (WT-352215-A2) |  |
 | 23 | OK | OK | (ILI9341) | (ST7789V) | * (WT-352215-A2) |  |
-| 25 | OK | OK |   | * | * |  |
+| 25 | OK | OK | * | * | * |  |
 | 26 | OK | OK |   | * REED | * REED |  |
 | 27 | OK | OK | (ILI9341) | * | * |  |
 | 32 | OK | OK | * (ILI9341) | * | * |  |
