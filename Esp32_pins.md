@@ -1,6 +1,6 @@
 
 | GPIO | Input | Output | T4  | T-Display | Wt32-SC01 | Notes |
-| ---- | ----- | ------ | --- | --------- | --------- | |
+| ---- | ----- | ------ | --- | --------- | --------- | ----- |
 | 0 | pulled up | OK |  |  |  | outputs PWM signal at boot |
 | 1 | TX pin | OK |  |  |  | debug output at boot |
 | 2 | OK | OK |  |  |  | connected to on-board LED |
