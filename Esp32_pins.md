@@ -11,7 +11,7 @@ Table over GPIO pins on different boards used in the project, **Note:** some pin
 | ---- | ----- | ------ | --- | --------- | --------- | ----- |
 |  0 | pulled up | OK | * | (Button) | * | **outputs PWM signal at boot** |
 |  1 | TX | OK | * |   | * | TX pin  **debug output at boot** |
-|  2 | OK | OK | (SD) | * | * | connected to on-board LED |
+|  2 | OK | OK | (SD) | * INC- | * INC- | connected to on-board LED |
 |  3 | OK | RX | * |   |   | RX pin **HIGH at boot** |
 |  4 | OK | OK | * (ILI9341) | (ST7789V) | * |  |
 |  5 | OK | OK | (ILI9341) | (ST7789V) | * | outputs PWM signal at boot |
@@ -32,11 +32,11 @@ Table over GPIO pins on different boards used in the project, **Note:** some pin
 | 21 | OK | OK | ** SDA | * SDA | * (WT-352215-A2) |  |
 | 22 | OK | OK | ** SCL | * SCL | * (WT-352215-A2) |  |
 | 23 | OK | OK | (ILI9341) | (ST7789V) | * (WT-352215-A2) |  |
-| 25 | OK | OK | * | * INC- | * INC-|  |
+| 25 | OK | OK | * AW9523_INTN | * AW9523_INTN | * AW9523_INTN | was INC- |
 | 26 | OK | OK |   | * REED | * REED |  |
 | 27 | OK | OK | (ILI9341) | * INC+ | * INC+ |  |
 | 32 | OK | OK | * (ILI9341) | * SPEED-| * SPEED-|  |
-| 33 | OK | OK | * | * SPEED+ | * SPEED+ |  |
+| 33 | OK | OK | * AW9523_RSTN | * AW9523_RSTN | * AW9523_RSTN  | was SPEED+ |
 | 34 | OK |  x | * |   | * | **input only** |
 | 35 | OK |  x | * | (Button) | * | **input only** |
 | 36 | OK |  x | * | * | * (EM_INT) | **input only** SVP |
