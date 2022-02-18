@@ -32,11 +32,11 @@ Table over GPIO pins on different boards used in the project, **Note:** some pin
 | 21 | OK | OK | ** SDA | * SDA | * (WT-352215-A2) |  |
 | 22 | OK | OK | ** SCL | * SCL | * (WT-352215-A2) |  |
 | 23 | OK | OK | (ILI9341) | (ST7789V) | * (WT-352215-A2) |  |
-| 25 | OK | OK | * | * | * |  |
+| 25 | OK | OK | * | * INC- | * INC-|  |
 | 26 | OK | OK |   | * REED | * REED |  |
-| 27 | OK | OK | (ILI9341) | * | * |  |
-| 32 | OK | OK | * (ILI9341) | * | * |  |
-| 33 | OK | OK | * | * | * |  |
+| 27 | OK | OK | (ILI9341) | * INC+ | * INC+ |  |
+| 32 | OK | OK | * (ILI9341) | * SPEED-| * SPEED-|  |
+| 33 | OK | OK | * | * SPEED+ | * SPEED+ |  |
 | 34 | OK |  x | * |   | * | **input only** |
 | 35 | OK |  x | * | (Button) | * | **input only** |
 | 36 | OK |  x | * | * | * (EM_INT) | **input only** SVP |
