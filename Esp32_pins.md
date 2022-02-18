@@ -1,3 +1,11 @@
+Table over GPIO pins on different boards used in the project
+
+| Symbol | Explanation |
+| --- | --- |
+| * | Main (bottom) connector of board |
+| ** | Secondary connector, like the I2C on T4 |
+| (TEXT) | TEXT is on the dev board itself, like screen, some buttons, touch |
+| TEXT | TEXT is something we connected in the project |
 
 | GPIO | Input | Output | T4  | T-Display | Wt32-SC01 | Notes |
 | ---- | ----- | ------ | --- | --------- | --------- | ----- |
