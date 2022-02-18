@@ -40,7 +40,7 @@ Table over GPIO pins on different boards used in the project, **Note:** some pin
 | 34 | OK |  x | * |   | * | **input only** |
 | 35 | OK |  x | * | (Button) | * | **input only** |
 | 36 | OK |  x | * | * | * (EM_INT) | **input only** SVP |
-| 37 | OK |  x | (Button2) | * |   | **input only** |
-| 38 | OK |  x | (Button1) | * |   | **input only** |
-| 39 | OK |  x | * (Button3) | * | * (TP_INT) | **input only** SVN |
+| 37 | OK |  x | (Button2) | * KEY_UP |   | **input only** |
+| 38 | OK |  x | (Button1) | * KEY_LEFT |   | **input only** |
+| 39 | OK |  x | * (Button3) | * KEY_RIGHT | * (TP_INT) | **input only** SVN |
 
