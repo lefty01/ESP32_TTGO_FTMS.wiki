@@ -13,7 +13,7 @@ Table over GPIO pins on different boards used in the project, **Note:** some pin
 |  1 | TX | OK | * |   | * | TX pin  **debug output at boot** |
 |  2 | OK | OK | (SD) | * INC- | * INC- | connected to on-board LED |
 |  3 | OK | RX | * |   |   | RX pin **HIGH at boot** |
-|  4 | OK | OK | * (ILI9341) | (ST7789V) | * |  |
+|  4 | OK | OK | * (ILI9341) | (ST7789V) | * SPEED+ |  |
 |  5 | OK | OK | (ILI9341) | (ST7789V) | * | outputs PWM signal at boot |
 |  6 |  x |  x |   |   |   | integrated SPI flash |
 |  7 |  x |  x |   |   |   | integrated SPI flash |
@@ -26,7 +26,7 @@ Table over GPIO pins on different boards used in the project, **Note:** some pin
 | 14 | OK | OK | (SD)  |   | * (WT-352215-A2) | outputs PWM signal at boot |
 | 15 | OK | OK | (SD)  | * | * (WT-352215-A2) | outputs PWM signal at boot |
 | 16 | OK | OK |   | (ST7789V) |  |  |
-| 17 | OK | OK |   | * |   |  |
+| 17 | OK | OK |   | * SPEED+ |   |  |
 | 18 | OK | OK | (ILI9341) | (ST7789V) | * SDA |  |
 | 19 | OK | OK | * | (ST7789V)  | * SCL |  |
 | 21 | OK | OK | ** SDA | * SDA | * (WT-352215-A2) |  |
