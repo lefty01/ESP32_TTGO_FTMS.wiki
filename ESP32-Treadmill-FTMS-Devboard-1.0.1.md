@@ -7,6 +7,10 @@
 * Can be powered 5-12V via Cable or 5V via USB-C or via USB on ESP dev module
 * Was supposed to have level shifters 3.3V <-> 5V but this was broken and are disabled, (Sorry / Zingo)
 
+# Schematics
+
+https://oshwlab.com/zingo_1902/esp32_ttgo_display
+
 # ESP32_TTGO_FTMS setup
 
 ## Power
