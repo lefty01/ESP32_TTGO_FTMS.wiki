@@ -8,4 +8,5 @@ lets start some wiki pages to document certain treadmill models
 * [NordicTrack-T12.si](NordicTrack-T12.si)
 
 # hardware
+* [ESP32-Treadmill-FTMS-Devboard-1.0.1](ESP32-Treadmill-FTMS-Devboard-1.0,1)
 * [Esp32_pins](Esp32_pins)
