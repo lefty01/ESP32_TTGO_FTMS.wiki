@@ -59,8 +59,8 @@ A GY521 module (using a MPU6050 chip) is usually used via the I2c bus. There a 2
 
 * Direct connect (Lower right corner) you can add some sort of cable direct to your module (or actuallt place it on the board directly but this is probably not that usefull as the board will probably not be placed so it tilts with the treadmill)
 
-* I2C-2-ETH bridge (Upper Mid-Right side, the QWIICBus logo) to Extend the range for the i2c bus 2 SparkFun_QwiicBus_Endpoint can be used with a ETH cable inbtween. https://learn.sparkfun.com/tutorials/sparkfun-qwiicbus-hookup-guide/all
-If you used this solder the 5 bottom ponts (GND, 3V3, SDA, SCL and EN) and on the left side GND and VCC1 (only lest side VCC1 in connected on the devboard), On the SparkFun_QwiicBus_Endpoint you place on the debboard cut the 0-1 jumper, this will route 5V to the other side and mak it more stable. On the other SparkFun_QwiicBus_Endpoint you just need to soilder the button GND, 3V3, SDA, SCL directly your GY521/MPU6050 module, and keep the 0-1 jumper intact. **WARNING:** Only cut one 0-1 jumber and it should be on the devboard side. Now you can connect them with a standard Ethernet cable.
+* I2C-2-ETH bridge (Upper Mid-Right side, the QWIICBus logo) to Extend the range for the i2c bus 2 x SparkFun_QwiicBus_Endpoint can be used with a ETH cable inbetween. https://learn.sparkfun.com/tutorials/sparkfun-qwiicbus-hookup-guide/all
+If you used this solder the 5 bottom ponts (GND, 3V3, SDA, SCL and EN) and on the left side GND and VCC1 (only left side VCC1 is connected on the devboard, sorry), On the SparkFun_QwiicBus_Endpoint you place on the debboard cut the 0-1 jumper, this will route 5V to the other side and mak it more stable. On the other SparkFun_QwiicBus_Endpoint you just need to soilder the button GND, 3V3, SDA, SCL directly your GY521/MPU6050 module, and keep the 0-1 jumper intact. **WARNING:** Only cut one 0-1 jumber and it should be on the devboard side. Now you can connect them with a standard Ethernet cable.
 
 ## Treadmill connection
 
