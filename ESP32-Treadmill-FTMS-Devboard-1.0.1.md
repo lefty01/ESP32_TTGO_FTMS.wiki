@@ -103,3 +103,27 @@ NOTE: All pins are alos routed to the I2C GPIO Extender AW9523 chip so it's pref
 * 6 - Default OFF: Speed up button on treadmill - ESP32 pin 17
 
 All but REED uses the I2C GPIO Extender AW9523 chip from software, so no need to connect any of them.
+
+## I2C GPIO Extender AW9523 chip (Bottom middle area)
+
+This GPIO extender can be used to get more GPIO pins it's connected to the ESP32 devboards via I2C and to GPIO pins.
+Around the chip there a debug "holes" to access all GPIO pins, all but P0_6, P0_7 and P1_7 are allready connected to Treadmill or buttons.
+
+### BLUE-2 Dipswitch (Left:ish lower area, marked SW3)
+* 1 - Default ON: AW9523 interupt pin - ESP32 pin 25 (not enabled in SW yet)
+* 2 - Default OFF: AW9523 RSTN pin - ESP32 pin 33
+
+## Buttons
+
+The board have 6 buttons they are connected to the AW9523 chip and can be connected to some ESP32 devboards
+
+### BLUE-6 Dipswitch (Mid-left:ish lower area, marked SW4)
+
+Not tested double check on ESP32 side if you can use this. All are connected to the AW9523 chip use it instead to read the buttons.
+
+* 1 - Default OFF: BACK - ESP32 pin 15
+* 2 - Default OFF: OK - ESP32 pin 13
+* 3 - Default OFF: RIGHT - ESP32 pin 39
+* 4 - Default OFF: DOWN - ESP32 pin 36
+* 5 - Default OFF: LEFT - ESP32 pin 38
+* 6 - Default OFF: UP - ESP32 pin 37
