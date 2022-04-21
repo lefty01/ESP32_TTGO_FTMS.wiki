@@ -8,7 +8,9 @@
 * Was supposed to have level shifters 3.3V <-> 5V but this was broken and are disabled, (Sorry / Zingo)
 
 # ESP32_TTGO_FTMS setup
+
 ## Power
+
 Red dipswitches controll Power in from top left corner (e.g. if you not power it via the ESP dev boards)
 
 All this is along left side of the board:
@@ -33,44 +35,71 @@ This switch can be used to power ON/OFF the board or turn of power from this cab
 * 2 - Default ON: 5v -> 3.3V converter is used
 
 ### 2 RED-LED (Bottom left corner)
-5V is available
-3.3V is available
+* 5V is available
+* 3.3V is available
 
-* 1. In the top right corner add your used dev board, WT32-SC01 is prefered but TTGO T-display and TTGO T4 sould work. (T4 is not yet tested)
-* 2. 
+## ESP32 Devboards
 
-## Treadmill
+In the top right corner add your used dev board, WT32-SC01 is prefered, but TTGO T-Display and TTGO T4 should work. (T4 is not yet tested)
 
-3 - Green: REED/Tachiometer signal
+### TTGO T4 extra info
+TTGO T4 can be placed in 2 direction or one connector can be used as debug. In the middle of the upper side of the devboard there are holes to connect the T4 I2C pins, but they could be connecto to any of the other SDA/SCL pins on the bord (there are some in the lower right corner), T4 don't have pin 26 used for REED connected so this need to be patched with a cable or reading REED via the AW9523 chip.
 
-## Connection:
-9V can be used to power your board, you just need a power converter to 5V
-Ground you connect to your ground.
-REED, this you need to levershift to 3.3V used by ESP32 and connect as REED (usually pin 26 on the ESP)
-Something like https://www.digikey.se/sv/products/detail/sparkfun-electronics/BOB-12009/5673795 could probably be used
+### ESP32 debug pins
+On the right (upper half) of the devboard there is a set of holes almost all pins from all boards are routed to it so it can be used to access or connect pins not available elsewhere. Printed pin number match ESP32 pins and all ESP32-DEV boards have different pins routed out, you need to check if the used board has the pins you want to access/patch.
 
-Incline is read by a separate sensor (MPU6050).
+**WARNING:** Take care if you use a WT32-SC01 or TTGO T-Display that the USB cable will overlap some pins so take care if you add something in the pins as you might want to debug via USB later.
 
-Thats all!
+## Incline chip
+A GY521 module (using a MPU6050 chip) is usually used via the I2c bus. There a 2 ways suported out of the box to connect it, direct connection or via a I2C-2-ETH bridge.
 
-## Level 2 integration: Controll the Treadmill
+* Direct connect (Lower right corner) you can add some sort of cable direct to your module (or actuallt place it on the board directly but this is probably not that usefull as the board will probably not be placed so it tilts with the treadmill)
 
-### B:
-From the treadmill handbar there goes a harnes to the computer with 6 cables
-* 1 - Green 
-* 2 - Yellow
-* 3 - Red
-* 4 - Orange
-* 5 - Pink
-* 6 - Purple
+* I2C-2-ETH bridge (Upper Mid-Right side, the QWIICBus logo) to Extend the range for the i2c bus 2 SparkFun_QwiicBus_Endpoint can be used with a ETH cable inbtween. https://learn.sparkfun.com/tutorials/sparkfun-qwiicbus-hookup-guide/all
+If you used this solder the 5 bottom ponts (GND, 3V3, SDA, SCL and EN) and on the left side GND and VCC1 (only lest side VCC1 in connected on the devboard), On the SparkFun_QwiicBus_Endpoint you place on the debboard cut the 0-1 jumper, this will route 5V to the other side and mak it more stable. On the other SparkFun_QwiicBus_Endpoint you just need to soilder the button GND, 3V3, SDA, SCL directly your GY521/MPU6050 module, and keep the 0-1 jumper intact. **WARNING:** Only cut one 0-1 jumber and it should be on the devboard side. Now you can connect them with a standard Ethernet cable.
 
-This is the button on the handbar, e.g Incline Down, Incline Up, Start, Stop, Speed -, Speed +
+## Treadmill connection
 
-They are 5V when not pressed and 0V when pressed. To controll them the software set them to 0v for about 200ms.
-Unfortunaly I don't remeber the order but it was quite easy to figure out, just measure voltage on one and press each button one at a time.
+### Black RJ45 and BLUE-8 Dipswitch (Upper left corner)
+The initial intension was to use this as a connector to the treadmill, the RJ45 pins are routed to the debuglist "J1" below it and into the Blue DIP-switch, the idea was that on the other side of all but GND they should be connected to a level shifter to 3.3V and a debug led but this was broken and only GND can be "open:ed" with the DIP-switch. I have connected level shifters outside the board and connected them to "J1" so I still can use the RJ45, but do whatever suits your build best :)
 
-## Connection:
-All or some can be connected to the project (as you wish), same as with the REED signal above you need to levershift to 3.3V used by the ESP32. In my setup I have connected all of this on the other side of the levelshift together with 6 buttons to a I2C based GPIO extender chip AW9523 on my PCB ( https://www.adafruit.com/product/4886 might be used )
+(Numbers from DIP-Switch numbers)
+* 1 REED
+* 2 Start button on treadmill
+* 3 Speed down button on treadmill
+* 4 Incline down button on treadmill
+* 5 Incline up button on treadmill
+* 6 Speed up button on treadmill
+* 7 Stop button on treadmill
+* 8 Ground (If used DIP should be ON to connect to board ground)
 
-Supplier Link:
-[https://www.sport-tiedje.de/taurus-laufband-t9.5-tf-t95-2](https://www.sport-tiedje.de/taurus-laufband-t9.5-tf-t95-2)
+
+### 8 debug "holes" (Left:ish lower corner, below BLUE-6 Dipswitch marked SW2)
+
+The ide was that this is the 3.3V side of the level shifter, but as they are removed it's just the output pins where you need to connect your stuff after level shifting to 3.3V. I have used 2 premade levelshifter board (something like https://www.digikey.se/sv/products/detail/sparkfun-electronics/BOB-12009/5673795 ) and connected this pins to Low side of the boards and the "J1" pins mentions before to the High side, but you could connect the high-side to you REED and other signal directly, there is no advantage by using "J1" and the RJ45.
+
+* REED
+* Start button on treadmill
+* Speed down button on treadmill
+* Incline down button on treadmill
+* Incline up button on treadmill
+* Speed up button on treadmill
+* Stop button on treadmill
+* Ground
+
+All of this are connected to the I2C GPIO Extender AW9523 chip and it recomended to use it to controll the Treadmill. As of this writing only REED is needed to go to the ESP32 devbords but it's also connect to the AW9523 so maybe it can also use it. This is electrically controlled by the BLUE-6 Dipswitch SW2 in the next section.
+
+### BLUE-6 Dipswitch (Left:ish lower corner, marked SW2)
+
+This can be used to route the pins the the ESP32 devboards. **WARNING:** As not all pins are routed the the different boards, check the used board. Also since there is not enough pins on the devboards not all are routed.
+
+NOTE: All pins are alos routed to the I2C GPIO Extender AW9523 chip so it's prefered to use it as the code on the devboard can stay the same.
+
+* 1 - Default ON: REED - ESP32 pin 26
+* 2 - Default OFF: Speed down button on treadmill - ESP32 pin 32
+* 3 - Default OFF: Incline down button on treadmill - ESP32 pin 2
+* 4 - Default OFF: Incline up button on treadmill - ESP32 pin 27
+* 5 - Default OFF: Speed up button on treadmill - ESP32 pin 4
+* 6 - Default OFF: Speed up button on treadmill - ESP32 pin 17
+
+All but REED uses the I2C GPIO Extender AW9523 chip from software, so no need to connect any of them.
