@@ -20,7 +20,9 @@ no smart features (actually this is a pro since otherwise this project would  no
 to me the training computer is rather useless ... but that's why we're zwifting ;)
 
 # ESP32_TTGO_FTMS interface
-... todo
+It started like this ...
+
+![esp32_ttgo_display_with_ir_sense.jpg](doc/esp32_ttgo_display_with_ir_sense.jpg)
 
 
 Supplier Link:
